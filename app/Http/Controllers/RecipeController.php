@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Recipe;
 use Illuminate\Http\Request;
 
 class RecipeController extends Controller
@@ -17,6 +18,25 @@ class RecipeController extends Controller
     public function index()
     {
         //
+    }
+
+    /**
+     * Search recipes by query.
+     */
+    public function search(Request $request)
+    {
+        $query = $request->query('q');
+
+        $recipes = Recipe::query()
+            ->when($query, function ($q, $query) {
+                return $q->where('title', 'like', "%{$query}%")
+                    ->orWhere('description', 'like', "%{$query}%");
+            })
+            ->with(['dishCategory', 'user'])
+            ->latest()
+            ->paginate(12);
+
+        return view('recipes.search', compact('recipes', 'query'));
     }
 
     /**
