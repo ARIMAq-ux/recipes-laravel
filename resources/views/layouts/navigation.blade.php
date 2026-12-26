@@ -75,13 +75,13 @@
             </div>
             @endauth
 
-            @else
+            @guest
                 <!-- Guest Links -->
                 <div class="hidden sm:flex sm:items-center sm:ms-6 space-x-4">
                     <a href="{{ route('login') }}" class="text-sm font-medium text-gray-600 hover:text-gray-900">{{ __('Войти') }}</a>
                     <a href="{{ route('register') }}" class="px-4 py-2 text-sm font-medium text-white bg-gray-900 rounded-md hover:bg-gray-800">{{ __('Регистрация') }}</a>
                 </div>
-            @endauth
+            @endguest
 
             <!-- Hamburger -->
             <div class="-me-2 flex items-center sm:hidden">
