@@ -29,7 +29,7 @@ class FavoriteController extends Controller
             $added = true;
         }
 
-        return back()->with('favorite_toggled', $added ? 'Добавлено в избранное' : 'Удалено из избранного');
+        return back()->with('success', $added ? 'Добавлено в избранное' : 'Удалено из избранного');
     }
 
     public function index()

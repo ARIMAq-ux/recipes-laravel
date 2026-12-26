@@ -25,7 +25,7 @@ class ReviewController extends Controller
             $validated
         );
 
-        return back()->with('review_saved', $review->wasRecentlyCreated ? 'Отзыв добавлен' : 'Отзыв обновлён');
+        return back()->with('success', $review->wasRecentlyCreated ? 'Отзыв добавлен' : 'Отзыв обновлён');
     }
 
     public function destroy(Review $review)
@@ -34,6 +34,6 @@ class ReviewController extends Controller
 
         $review->delete();
 
-        return back()->with('review_deleted', 'Отзыв удалён');
+        return back()->with('success', 'Отзыв удалён');
     }
 }

@@ -16,12 +16,20 @@
                         {{ __('Dashboard') }}
                     </x-nav-link>
 
-                    <x-nav-link href="#">{{ __('Рецепты') }}</x-nav-link>
-                    <x-nav-link href="#">{{ __('Ингредиенты') }}</x-nav-link>
-                    <x-nav-link href="#">{{ __('Категории') }}</x-nav-link>
+                    <x-nav-link :href="route('recipes.index')" :active="request()->routeIs('recipes.*')">
+                        {{ __('Рецепты') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('ingredients.index')" :active="request()->routeIs('ingredients.*')">
+                        {{ __('Ингредиенты') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('dish-categories.index')" :active="request()->routeIs('dish-categories.*')">
+                        {{ __('Категории') }}
+                    </x-nav-link>
 
                     @auth
-                        <x-nav-link href="#">{{ __('Избранное') }}</x-nav-link>
+                        <x-nav-link :href="route('favorites.index')" :active="request()->routeIs('favorites.index')">
+                            {{ __('Избранное') }}
+                        </x-nav-link>
                     @endauth
 
                     @guest
@@ -94,12 +102,20 @@
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
 
-            <x-responsive-nav-link href="#">{{ __('Рецепты') }}</x-responsive-nav-link>
-            <x-responsive-nav-link href="#">{{ __('Ингредиенты') }}</x-responsive-nav-link>
-            <x-responsive-nav-link href="#">{{ __('Категории') }}</x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('recipes.index')" :active="request()->routeIs('recipes.*')">
+                {{ __('Рецепты') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('ingredients.index')" :active="request()->routeIs('ingredients.*')">
+                {{ __('Ингредиенты') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('dish-categories.index')" :active="request()->routeIs('dish-categories.*')">
+                {{ __('Категории') }}
+            </x-responsive-nav-link>
 
             @auth
-                <x-responsive-nav-link href="#">{{ __('Избранное') }}</x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('favorites.index')" :active="request()->routeIs('favorites.index')">
+                    {{ __('Избранное') }}
+                </x-responsive-nav-link>
             @endauth
 
             @guest
