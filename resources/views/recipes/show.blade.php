@@ -13,7 +13,7 @@
                         <h3 class="text-lg font-medium text-gray-900">{{ $recipe->title }}</h3>
                         <p class="text-sm text-gray-500">
                             {{ __('Категория') }}: {{ $recipe->dishCategory ? $recipe->dishCategory->name : __('Без категории') }} ·
-                            {{ __('Калорийность') }}: {{ number_format($recipe->total_calories, 0) }} ккал
+                            {{ __('Калорийность') }}: {{ number_format($recipe->totalCaloriesFromIngredients(), 0) }} ккал
                         </p>
                     </div>
                     <div class="flex space-x-2">
@@ -84,7 +84,7 @@
 
                     <div class="mb-6">
                         <h4 class="text-lg font-medium text-gray-900 mb-2">{{ __('Общая калорийность') }}</h4>
-                        <p class="text-2xl font-bold text-gray-900">{{ number_format($recipe->total_calories, 0) }} ккал</p>
+                        <p class="text-2xl font-bold text-gray-900">{{ number_format($recipe->totalCaloriesFromIngredients(), 0) }} ккал</p>
                     </div>
 
                     <div class="mt-8 border-t border-gray-200 pt-6">

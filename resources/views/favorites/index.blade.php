@@ -48,7 +48,7 @@
                                                 <h5 class="text-gray-900 text-lg font-medium">{{ $recipe->title }}</h5>
                                                 <p class="mt-1 text-sm text-gray-500">{{ $recipe->dishCategory ? $recipe->dishCategory->name : __('Без категории') }}</p>
                                             </div>
-                                            <span class="text-indigo-600 text-sm font-medium">{{ number_format($recipe->total_calories, 0) }} ккал</span>
+                                            <span class="text-indigo-600 text-sm font-medium">{{ number_format($recipe->totalCaloriesFromIngredients(), 0) }} ккал</span>
                                         </div>
                                         <p class="mt-2 text-sm text-gray-600 line-clamp-2">{{ $recipe->description }}</p>
                                         <div class="mt-4 flex justify-between">

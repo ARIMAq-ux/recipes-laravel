@@ -30,9 +30,7 @@ class ReviewController extends Controller
 
     public function destroy(Recipe $recipe, Review $review)
     {
-        if ($review->user_id !== auth()->id()) {
-            abort(403);
-        }
+        $this->authorize('delete', $review);
 
         $review->delete();
 
