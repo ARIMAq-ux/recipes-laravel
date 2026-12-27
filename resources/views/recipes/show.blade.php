@@ -23,16 +23,7 @@
                             </a>
                         @endcan
 
-                        <form method="POST" action="{{ route('recipes.favorites.toggle', $recipe) }}" class="inline-block">
-                            @csrf
-                            <button type="submit" class="px-4 py-2 bg-red-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-red-500 active:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition ease-in-out duration-150">
-                                @if (auth()->user()->favorites->contains('recipe_id', $recipe->id))
-                                    {{ __('Убрать из избранного') }}
-                                @else
-                                    {{ __('В избранное') }}
-                                @endif
-                            </button>
-                        </form>
+                        <x-favorite-button :recipe="$recipe" />
 
                         @can('delete', $recipe)
                             <form method="POST" action="{{ route('recipes.destroy', $recipe) }}" class="inline-block">
@@ -102,18 +93,10 @@
                         <div class="space-y-4">
                             @forelse ($recipe->reviews as $review)
                                 <div class="border border-gray-200 rounded-lg p-4">
-                                    <div class="flex justify-between items-start mb-2">
-                                        <span class="text-sm font-medium text-gray-900">{{ $review->user ? $review->user->name : __('Аноним') }}</span>
-                                        <span class="text-sm text-yellow-500">
-                                            @for ($i = 1; $i <= 5; $i++)
-                                                @if ($i <= $review->rating)
-                                                    ★
-                                                @else
-                                                    ☆
-                                                @endif
-                                            @endfor
-                                        </span>
-                                    </div>
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-sm font-medium text-gray-900">{{ $review->user ? $review->user->name : __('Аноним') }}</span>
+                            <x-rating-stars :rating="$review->rating" />
+                        </div>
                                     <p class="text-sm text-gray-600">{{ $review->text }}</p>
                                 </div>
                             @empty

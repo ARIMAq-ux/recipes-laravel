@@ -34,10 +34,11 @@ class FavoriteController extends Controller
 
     public function index()
     {
-        $recipes = Recipe::whereHas('favorites', function ($query) {
-            $query->where('user_id', auth()->id());
-        })->with(['dishCategory', 'user'])->latest()->paginate(12);
+        $favorites = Favorite::with(['recipe.dishCategory', 'recipe.user'])
+            ->where('user_id', auth()->id())
+            ->latest()
+            ->paginate(12);
 
-        return view('favorites.index', compact('recipes'));
+        return view('favorites.index', compact('favorites'));
     }
 }
