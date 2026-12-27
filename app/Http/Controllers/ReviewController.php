@@ -28,9 +28,11 @@ class ReviewController extends Controller
         return back()->with('success', $review->wasRecentlyCreated ? 'Отзыв добавлен' : 'Отзыв обновлён');
     }
 
-    public function destroy(Review $review)
+    public function destroy(Recipe $recipe, Review $review)
     {
-        $this->authorize('delete', $review);
+        if ($review->user_id !== auth()->id()) {
+            abort(403);
+        }
 
         $review->delete();
 
