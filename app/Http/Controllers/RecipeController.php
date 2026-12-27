@@ -6,6 +6,7 @@ use App\Models\DishCategory;
 use App\Models\Ingredient;
 use App\Models\Recipe;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Storage;
 
 class RecipeController extends Controller
@@ -17,24 +18,57 @@ class RecipeController extends Controller
 
     public function index(Request $request)
     {
-        $query = Recipe::query()
-            ->with(['dishCategory', 'user', 'ingredients'])
-            ->latest();
-
         $search = $request->query('q');
-        if ($search) {
-            $query->where(function ($q) use ($search) {
-                $q->where('title', 'like', "%{$search}%")
-                    ->orWhere('description', 'like', "%{$search}%")
-                    ->orWhereHas('ingredients', function ($ingredientQuery) use ($search) {
-                        $ingredientQuery->where('name', 'like', "%{$search}%");
-                    });
-            });
+        $ingredientIds = $request->query('ingredients', []);
+        if (! is_array($ingredientIds)) {
+            $ingredientIds = [$ingredientIds];
         }
+        $sort = $request->query('sort', 'latest');
 
-        $recipes = $query->paginate(12)->appends(request()->only('q'));
+        $recipes = Recipe::query()
+            ->with(['dishCategory', 'user', 'ingredients', 'reviews'])
+            ->get();
 
-        return view('recipes.index', compact('recipes', 'search'));
+        $filtered = $recipes->filter(function ($recipe) use ($search, $ingredientIds) {
+            if ($search) {
+                $matchesSearch = str_contains(strtolower($recipe->title), strtolower($search))
+                    || str_contains(strtolower($recipe->description ?? ''), strtolower($search));
+
+                if (! $matchesSearch) {
+                    return false;
+                }
+            }
+
+            if (! empty($ingredientIds) && ! $recipe->hasAllIngredients($ingredientIds)) {
+                return false;
+            }
+
+            return true;
+        });
+
+        $sorted = match ($sort) {
+            'rating' => $filtered->sortByDesc(fn ($r) => $r->averageRating()),
+            'calories' => $filtered->sortByDesc(fn ($r) => $r->totalCaloriesFromIngredients()),
+            'date' => $filtered->sortByDesc('created_at'),
+            default => $filtered->sortByDesc('created_at'),
+        };
+
+        $perPage = 12;
+        $currentPage = $request->query('page', 1);
+        $offset = ($currentPage - 1) * $perPage;
+        $paginated = $sorted->slice($offset, $perPage);
+
+        $recipesPaginated = new LengthAwarePaginator(
+            $paginated,
+            $sorted->count(),
+            $perPage,
+            $currentPage,
+            ['path' => $request->url(), 'query' => $request->query()]
+        );
+
+        $ingredients = Ingredient::orderBy('name')->get();
+
+        return view('recipes.index', compact('recipesPaginated', 'search', 'ingredientIds', 'sort', 'ingredients'));
     }
 
     public function create()
