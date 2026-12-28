@@ -70,7 +70,7 @@
                             <h4 class="text-lg font-medium text-gray-900 mb-4">{{ __('Ингредиенты') }}</h4>
 
                             <div class="space-y-3" id="ingredients-container">
-                                @foreach ($ingredients as $ingredient)
+                                @forelse ($ingredients as $ingredient)
                                     <div class="flex items-center justify-between p-3 border border-gray-200 rounded-md bg-gray-50">
                                         <div class="flex items-center space-x-3">
                                             <input type="checkbox" name="ingredients[]" value="{{ $ingredient->id }}" id="ingredient_{{ $ingredient->id }}" class="rounded text-indigo-600 focus:ring-indigo-500" {{ $recipe->ingredients->contains('id', $ingredient->id) ? 'checked' : '' }} />
@@ -84,7 +84,7 @@
                                     </div>
                                 @empty
                                     <p class="text-sm text-gray-500">{{ __('Ингредиенты не найдены. Добавьте их сначала.') }}</p>
-                                @endforeach
+                                @endforelse
                             </div>
                         </div>
 

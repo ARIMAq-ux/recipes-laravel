@@ -35,6 +35,14 @@
                             </select>
                         </div>
 
+                        <div class="flex-1 min-w-0">
+                            <x-input-label for="direction" :value="__('Направление')" />
+                            <select id="direction" class="block mt-1 w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500" name="direction">
+                                <option value="desc" {{ request('direction', 'desc') === 'desc' ? 'selected' : '' }}>{{ __('По убыванию') }}</option>
+                                <option value="asc" {{ request('direction') === 'asc' ? 'selected' : '' }}>{{ __('По возрастанию') }}</option>
+                            </select>
+                        </div>
+
                         <x-primary-button>
                             {{ __('Найти') }}
                         </x-primary-button>
@@ -45,31 +53,14 @@
                     </form>
                 </div>
 
-                @if ($ingredients->count() > 0)
-                    <div class="px-6 py-4 border-b border-gray-200">
-                        <form method="GET" action="{{ route('recipes.index') }}" class="flex flex-wrap gap-2 items-center">
-                            <input type="hidden" name="q" value="{{ request('q') }}">
-                            <input type="hidden" name="sort" value="{{ request('sort', 'date') }}">
-                            <span class="text-sm font-medium text-gray-500 mr-2">{{ __('Ингредиенты:') }}</span>
-
-                            @foreach ($ingredients as $ingredient)
-                                <label class="flex items-center gap-2 cursor-pointer">
-                                    <input type="checkbox" name="ingredients[]" value="{{ $ingredient->id }}" {{ in_array($ingredient->id, $ingredientIds ?? []) ? 'checked' : '' }} class="rounded text-indigo-600 focus:ring-indigo-500">
-                                    <span class="text-sm text-gray-700">{{ $ingredient->name }}</span>
-                                </label>
-                            @endforeach
-                        </form>
-                    </div>
-                @endif
-
                 <div class="px-6 py-4">
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                         @forelse ($recipesPaginated->items() as $recipe)
                             <div class="bg-white overflow-hidden shadow sm:rounded-lg border border-gray-200">
                                 @if ($recipe->image)
-                                    <img src="{{ asset('storage/' . $recipe->image) }}" alt="{{ $recipe->title }}" class="w-full h-48 object-cover">
+                                    <img src="{{ asset('storage/' . $recipe->image) }}" alt="{{ $recipe->title }}" class="w-full h-36 object-cover">
                                 @else
-                                    <div class="w-full h-48 bg-gray-100 flex items-center justify-center">
+                                    <div class="w-full h-36 bg-gray-100 flex items-center justify-center">
                                         <span class="text-gray-400 text-sm">{{ __('Без изображения') }}</span>
                                     </div>
                                 @endif
@@ -77,9 +68,12 @@
                                     <div class="flex justify-between items-start">
                                         <div>
                                             <h5 class="text-gray-900 text-lg font-medium">{{ $recipe->title }}</h5>
-                                            <p class="mt-1 text-sm text-gray-500">{{ $recipe->dishCategory ? $recipe->dishCategory->name : __('Без категории') }}</p>
+                                            <p class="mt-1 text-sm text-gray-500">{{ $recipe->dishCategory ? $recipe->dishCategory->name : __('Без категории') }} · {{ $recipe->created_at->format('d.m.Y') }}</p>
                                         </div>
-                                        <span class="text-indigo-600 text-sm font-medium">{{ number_format($recipe->totalCaloriesFromIngredients(), 0) }} ккал</span>
+                                        <div class="flex flex-col items-end gap-1">
+                                            <span class="text-indigo-600 text-sm font-medium">{{ number_format($recipe->totalCaloriesFromIngredients(), 0) }} ккал</span>
+                                            <span class="text-gray-600 text-xs">{{ __('Рейтинг') }}: {{ number_format($recipe->averageRating(), 1) }}</span>
+                                        </div>
                                     </div>
                                     <p class="mt-2 text-sm text-gray-600 line-clamp-2">{{ $recipe->description }}</p>
                                     <div class="mt-4 flex justify-between">

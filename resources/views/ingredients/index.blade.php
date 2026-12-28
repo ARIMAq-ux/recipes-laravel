@@ -22,40 +22,45 @@
                 <div class="px-6 py-4">
                     <div class="flex flex-col">
                         <div class="overflow-x-auto">
-                            <table class="min-w-full divide-y divide-gray-300 shadow-sm">
-                                <thead class="bg-gray-50">
+                            <table class="min-w-full divide-y divide-gray-200 rounded-lg overflow-hidden shadow-sm border border-gray-100">
+                                <thead class="bg-gray-100">
                                     <tr>
-                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ __('Название') }}</th>
-                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ __('Категория') }}</th>
-                                        <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">{{ __('Калории / 100г') }}</th>
-                                        <th scope="col" class="relative px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">{{ __('Действия') }}</th>
+                                        <th scope="col" class="px-6 py-4 text-left text-sm font-semibold text-gray-700 uppercase tracking-wider">{{ __('Название') }}</th>
+                                        <th scope="col" class="px-6 py-4 text-left text-sm font-semibold text-gray-700 uppercase tracking-wider">{{ __('Категория') }}</th>
+                                        <th scope="col" class="px-6 py-4 text-right text-sm font-semibold text-gray-700 uppercase tracking-wider">{{ __('Калории / 100г') }}</th>
+                                        <th scope="col" class="relative px-6 py-4 text-right text-sm font-semibold text-gray-700 uppercase tracking-wider">{{ __('Действия') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody class="bg-white divide-y divide-gray-200">
                                     @forelse ($ingredients as $ingredient)
-                                        <tr>
+                                        <tr class="hover:bg-gray-50 transition-colors border-b border-gray-100 last:border-b-0">
                                             <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{{ $ingredient->name }}</td>
-                                            <td class="px-6 py-4 text-sm text-gray-500">{{ $ingredient->category ?? '-' }}</td>
-                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-right">{{ $ingredient->calories_per_100g }} г/ккал</td>
+                                            <td class="px-6 py-4 text-sm text-gray-500">
+                                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800">
+                                                    {{ $ingredient->category ?? __('Не указана') }}
+                                                </span>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-right">{{ $ingredient->calories_per_100g }} ккал</td>
                                             <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                                                <a href="{{ route('ingredients.edit', $ingredient) }}" class="text-indigo-600 hover:text-indigo-900">{{ __('Редактировать') }}</a>
+                                                <a href="{{ route('ingredients.edit', $ingredient) }}" class="text-indigo-600 hover:text-indigo-900 font-medium">{{ __('Редактировать') }}</a>
 
                                                 <form method="POST" action="{{ route('ingredients.destroy', $ingredient) }}" class="inline-block">
                                                     @csrf
                                                     @method('DELETE')
-                                                    <button type="submit" class="text-red-600 hover:text-red-900 ml-4" onclick="return confirm('{{ __('Удалить ингредиент?') }}')">{{ __('Удалить') }}</button>
+                                                    <button type="submit" class="text-red-600 hover:text-red-900 ml-3 font-medium" onclick="return confirm('{{ __('Удалить ингредиент?') }}')">{{ __('Удалить') }}</button>
                                                 </form>
                                             </td>
                                         </tr>
                                     @empty
                                         <tr>
-                                            <td colspan="4" class="px-6 py-4 text-center text-sm text-gray-500">{{ __('Ингредиенты не найдены') }}</td>
+                                            <td colspan="4" class="px-6 py-8 text-center text-sm text-gray-500">{{ __('Ингредиенты не найдены') }}</td>
                                         </tr>
                                     @endforelse
                                 </tbody>
                             </table>
                         </div>
                     </div>
+                    {{ $ingredients->links() }}
                 </div>
             </div>
         </div>

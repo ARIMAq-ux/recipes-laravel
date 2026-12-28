@@ -13,19 +13,19 @@
                 </div>
 
                 <div class="px-6 py-4">
-                    <form method="POST" action="{{ route('dish-categories.update', $category) }}">
+                    <form method="POST" action="{{ route('dish-categories.update', $dishCategory) }}">
                         @csrf
                         @method('PUT')
 
                         <div>
                             <x-input-label for="name" :value="__('Название')" />
-                            <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" value="{{ old('name', $category->name) }}" required autofocus />
+                            <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" value="{{ old('name', $dishCategory->name) }}" required autofocus />
                             <x-input-error :messages="$errors->get('name')" class="mt-2" />
                         </div>
 
                         <div class="mt-4">
                             <x-input-label for="description" :value="__('Описание')" />
-                            <x-text-input id="description" class="block mt-1 w-full" type="text" name="description" value="{{ old('description', $category->description) }}" />
+                            <x-text-input id="description" class="block mt-1 w-full" type="text" name="description" value="{{ old('description', $dishCategory->description) }}" />
                             <x-input-error :messages="$errors->get('description')" class="mt-2" />
                         </div>
 
